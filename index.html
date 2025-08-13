@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paparan KIP BPS Provinsi Sumatera Utara</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-orange: #FF7F00;
+            --color-blue: #0A3D62;
+            --color-green: #388E3C;
+            --color-red: #8B0000;
+            --color-gray: #f4f4f4;
+            --color-text-light: #fff;
+            --color-text-dark: #333;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--color-gray);
+        }
+
+        .presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+
+        .slide.active {
+            display: flex;
+            opacity: 1;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .progress-bar-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.2);
+            z-index: 10;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background-color: var(--color-orange);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .button-nav {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .button-nav:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+        
+        .chart-bar-container {
+            position: relative;
+            height: 120px;
+            display: flex;
+            align-items: flex-end;
+            margin: 0 auto;
+        }
+        .chart-bar-fill {
+            width: 100%;
+            transition: height 0.5s ease;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+        .chart-bar-text {
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .chart-label {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+        }
+
+        .diagram-lingkaran {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(var(--color-green) 0% var(--persentase-hijau), var(--color-orange) var(--persentase-hijau) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--color-text-light);
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+            margin: auto;
+        }
+
+        .se2026-logo {
+            animation: pulse 2s infinite ease-in-out;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4 md:p-8">
+
+    <div class="presentation-container w-full max-w-7xl aspect-video bg-white overflow-hidden relative">
+
+        <!-- Progress Bar -->
+        <div class="progress-bar-container">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+
+        <!-- Slide 1: Halaman Judul -->
+        <div id="slide-1" class="slide active bg-gradient-to-br from-orange-500 to-red-800 flex-col items-center justify-center p-8 text-center text-white">
+            <div class="flex items-center justify-center mb-6 space-x-8 animate-slide-in">
+                <img src="https://placehold.co/150x150/ffffff/0A3D62?text=Logo+BPS" alt="Logo BPS" class="h-24 md:h-32">
+                <img src="https://placehold.co/150x150/ffffff/0A3D62?text=Logo+KIP" alt="Logo KIP" class="h-24 md:h-32">
+                <img src="https://placehold.co/150x150/ffffff/0A3D62?text=Logo+SE2026" alt="Logo Sensus Ekonomi 2026" class="h-24 md:h-32 se2026-logo">
+            </div>
+            <h1 class="text-4xl md:text-6xl font-extrabold leading-tight tracking-wide mb-4 animate-slide-in">
+                PAPARAN KETERBUKAAN INFORMASI PUBLIK
+            </h1>
+            <h2 class="text-xl md:text-3xl font-bold italic tracking-wide mb-8 animate-slide-in">
+                Menjawab Evaluasi SAQ KI SUMUT Tahun 2025
+            </h2>
+            <div class="text-base md:text-xl animate-slide-in">
+                <p class="font-bold">BPS Provinsi Sumatera Utara</p>
+                <p>Medan, 26 Agustus 2024</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: Profil Badan Publik (Menjawab SAQ No. 1-5) -->
+        <div id="slide-2" class="slide bg-white flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800 animate-slide-in">
+                Profil Badan Publik dan PPID
+            </h2>
+            <div class="flex flex-col lg:flex-row w-full max-w-7xl items-start lg:space-x-8 animate-slide-in">
+                <div class="w-full lg:w-1/2 p-6 bg-orange-100 rounded-xl shadow-md mb-4 lg:mb-0">
+                    <h3 class="text-2xl font-bold mb-4 text-orange-800">INFORMASI BADAN PUBLIK</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2">
+                        <li>**Nama Badan Publik:** Badan Pusat Statistik Provinsi Sumatera Utara</li>
+                        <li>**Nama Pejabat PPID:** Rahmat Gustiar, S.Si, M.Si (Kepala Bagian Umum)</li>
+                        <li>**Alamat Badan Publik:** Jl. Asrama No. 179 Medan 20123</li>
+                        <li>**No. Telp:** (061) 8452343</li>
+                        <li>**Website:** sumut.bps.go.id</li>
+                    </ul>
+                </div>
+                <div class="w-full lg:w-1/2 p-6 bg-blue-100 rounded-xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4 text-blue-800">BUDAYA KERJA "STMJ"</h3>
+                    <div class="flex flex-wrap text-center space-x-2 lg:space-x-4 justify-center text-white font-bold">
+                        <span class="p-2 bg-green-600 rounded-lg">BERDAYA SAING</span>
+                        <span class="p-2 bg-blue-600 rounded-lg">TOLERAN</span>
+                        <span class="p-2 bg-orange-500 rounded-lg">MAJU</span>
+                        <span class="p-2 bg-red-800 rounded-lg">JAYA</span>
+                    </div>
+                    <p class="text-gray-700 mt-4 text-sm">Nilai-nilai ini menjadi pondasi dalam setiap pelayanan dan pekerjaan, memastikan integritas dan kinerja tinggi.</p>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm">Bukti Dukung: <span class="text-blue-600">Paparan_kip_BPS Sumut 26 Agt 24.pptx</span></p>
+        </div>
+
+        <!-- Slide 3: Indikator Legalitas (Menjawab SAQ No. 6-7, 24-27, 30) -->
+        <div id="slide-3" class="slide bg-white flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800 animate-slide-in">
+                I. Indikator Legalitas (100% Terpenuhi)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl animate-slide-in">
+                <div class="p-6 bg-green-100 rounded-lg shadow-md border-l-4 border-green-600">
+                    <h3 class="text-xl font-bold mb-1 text-green-800">SK Pembentukan PPID</h3>
+                    <p class="text-sm text-gray-700">Telah ditetapkan SK No. **034/TIM/Tahun 2025** tentang Pembentukan dan Pengelolaan PPID.</p>
+                    <p class="mt-1 font-semibold text-sm">Bukti: <span class="text-blue-600">SK tentang Pembentukan dan Pengelolaan PPID.pdf</span></p>
+                </div>
+                <div class="p-6 bg-orange-100 rounded-lg shadow-md border-l-4 border-orange-600">
+                    <h3 class="text-xl font-bold mb-1 text-orange-800">SOP Layanan Publik</h3>
+                    <p class="text-sm text-gray-700">Telah ditetapkan SOP terkait **Permohonan Informasi**, **Keberatan**, **Uji Konsekuensi**, dan **Penetapan DIP**.</p>
+                    <p class="mt-1 font-semibold text-sm">Bukti: <span class="text-blue-600">Penetapan Standar Operasional Prosedur.pdf</span></p>
+                </div>
+                <div class="p-6 bg-blue-100 rounded-lg shadow-md border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold mb-1 text-blue-800">Regulasi Biaya Rendah</h3>
+                    <p class="text-sm text-gray-700">Memiliki regulasi yang berkaitan dengan melayani permintaan informasi dengan **biaya rendah (Rp. 0)**.</p>
+                    <p class="mt-1 font-semibold text-sm">Bukti: <span class="text-blue-600">Regulasi Standar Biaya Rendah.pdf</span></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Indikator Pengumuman Informasi Publik (Menjawab SAQ No. 28-31) -->
+        <div id="slide-4" class="slide bg-gray-50 flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800">
+                II. Indikator Pengumuman Informasi Publik
+            </h2>
+            <div class="w-full max-w-6xl p-6 bg-white rounded-lg shadow-md mb-8">
+                <div class="flex items-center space-x-4 mb-4">
+                    <img src="https://placehold.co/80x80/0A3D62/ffffff?text=WEB" alt="Website Icon" class="h-16">
+                    <div>
+                        <h3 class="text-2xl font-bold text-blue-800">Profil PPID di Website</h3>
+                        <p class="text-sm text-gray-700">Website menyediakan **struktur PPID**, **visi dan misi**, **tugas dan fungsi**, **jadwal layanan**, dan **Papan Nama PPID**.</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <img src="https://placehold.co/80x80/388E3C/ffffff?text=FOTO" alt="Foto Icon" class="h-16">
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-800">Sarana Publikasi Fisik</h3>
+                        <p class="text-sm text-gray-700">Terdapat Papan Nama PPID di dalam dan di luar kantor. Tersedia juga formulir permohonan informasi.</p>
+                    </div>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm">Bukti Dukung: <span class="text-blue-600">Profil PPID.pdf, Fasilitas PPID.pdf</span></p>
+        </div>
+        
+        <!-- Slide 5: Pengumuman Informasi Keuangan (Menjawab SAQ No. 34-46) -->
+        <div id="slide-5" class="slide bg-white flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800">
+                Informasi Berkala: Anggaran, Keuangan, dan Pengadaan
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full max-w-6xl">
+                <div class="p-4 bg-orange-100 rounded-lg shadow-md border-l-4 border-orange-600">
+                    <h3 class="text-xl font-bold mb-2 text-orange-800">LHKPN Pimpinan</h3>
+                    <p class="text-sm text-gray-700">Laporan harta kekayaan pimpinan telah diumumkan secara berkala.</p>
+                </div>
+                <div class="p-4 bg-blue-100 rounded-lg shadow-md border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold mb-2 text-blue-800">Anggaran & Realisasi</h3>
+                    <p class="text-sm text-gray-700">Mengumumkan program, kegiatan, sumber, dan besaran anggaran (terlaksana dan yang sedang berjalan).</p>
+                </div>
+                <div class="p-4 bg-green-100 rounded-lg shadow-md border-l-4 border-green-600">
+                    <h3 class="text-xl font-bold mb-2 text-green-800">Laporan Keuangan & Pengadaan</h3>
+                    <p class="text-sm text-gray-700">Mengumumkan ringkasan laporan keuangan diaudit, DIPA, RKA, dan rencana umum pengadaan (RUP) Tahun 2025.</p>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm text-center">Bukti: <span class="text-blue-600">lhkpn pak asim ss.pdf, Informasi anggaran organisasi secara umum-2025.pdf, Pengadaan Barang dan Jasa 2025.pdf</span></p>
+        </div>
+        
+        <!-- Slide 6: Informasi Setiap Saat (Menjawab SAQ No. 50-53) -->
+        <div id="slide-6" class="slide bg-white flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800">
+                Informasi Yang Wajib Disediakan Setiap Saat
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-6xl">
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-orange-600">
+                    <h3 class="text-xl font-bold mb-2 text-orange-800">Daftar Informasi Publik (DIP)</h3>
+                    <p class="text-sm text-gray-700">Daftar Informasi Publik telah disusun dan dimutakhirkan secara berkala.</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold mb-2 text-blue-800">Informasi Peraturan</h3>
+                    <p class="text-sm text-gray-700">Menyediakan informasi tentang peraturan perundang-undangan yang relevan.</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-green-600">
+                    <h3 class="text-xl font-bold mb-2 text-green-800">Kerja Sama & Aset</h3>
+                    <p class="text-sm text-gray-700">Mengumumkan surat perjanjian dengan pihak ketiga, data perbendaharaan, dan inventaris.</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-red-800">
+                    <h3 class="text-xl font-bold mb-2 text-red-800">Profil Pimpinan & Pegawai</h3>
+                    <p class="text-sm text-gray-700">Menyediakan profil lengkap pimpinan dan pegawai.</p>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm text-center">Bukti: <span class="text-blue-600">SK No. 007 tentang Daftar Informasi Publik Tahun 2025.pdf, Peraturan terkait Keterbukaan Informasi.pdf, PKS BPS-UMSU 2025-2028.pdf, b. CALBMN_Satker BPS Provinsi Sumatera Utara_Tahun 2024 Audited-pages.pdf</span></p>
+        </div>
+        
+        <!-- Slide 7: Informasi Serta Merta (Menjawab SAQ No. 58-60) -->
+        <div id="slide-7" class="slide bg-gray-50 flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800">
+                Informasi Serta-Merta: Cepat dan Tepat
+            </h2>
+            <div class="w-full max-w-6xl p-6 bg-white rounded-lg shadow-md mb-8 flex items-center justify-center space-x-8">
+                <img src="https://placehold.co/150x150/FF7F00/ffffff?text=GRAFIK" alt="Infografis Serta-merta" class="h-32">
+                <div class="flex-1">
+                    <p class="text-gray-700 text-sm">BPS Sumut secara proaktif mengumumkan informasi-informasi penting seperti hasil rilis BRS, data inflasi, dan pengumuman terkait layanan publik.</p>
+                    <p class="mt-2 font-semibold text-sm">Bukti: <span class="text-blue-600">informasi serta merta ppid bps sumut.pdf, MEDIA PENYAMPAIAN INFORMASI.pdf</span></p>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm">
+                Informasi disebarluaskan melalui **website resmi, website PPID, dan media sosial** (Instagram, Facebook, Youtube) untuk menjangkau masyarakat lebih luas.
+            </p>
+        </div>
+        
+        <!-- Slide 8: Pengelolaan Informasi Dikecualikan (Menjawab SAQ No. 69-76) -->
+        <div id="slide-8" class="slide bg-white flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800">
+                D. Informasi yang Dikecualikan
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full max-w-6xl">
+                <div class="p-6 bg-green-100 rounded-lg shadow-md border-l-4 border-green-600">
+                    <h3 class="text-xl font-bold mb-2 text-green-800">Uji Konsekuensi</h3>
+                    <p class="text-sm text-gray-700">Uji konsekuensi dilakukan untuk setiap informasi yang berpotensi dikecualikan sesuai prosedur.</p>
+                </div>
+                <div class="p-6 bg-orange-100 rounded-lg shadow-md border-l-4 border-orange-600">
+                    <h3 class="text-xl font-bold mb-2 text-orange-800">Perbandingan DIP & DIK</h3>
+                    <p class="text-sm text-gray-700">Jumlah informasi yang bersifat terbuka lebih banyak daripada yang dikecualikan.</p>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm text-center">Bukti: <span class="text-blue-600">Uji Konsekuensi.pdf, Daftar Informasi yang Dikecualikan.pdf, Perbandingan DIK dan DIP.pdf</span></p>
+        </div>
+        
+        <!-- Slide 9: Sarana Pelayanan (Menjawab SAQ No. 77-83) -->
+        <div id="slide-9" class="slide bg-white flex-col items-center justify-center p-8">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center text-red-800">
+                III. Indikator Pelayanan Informasi Publik: Sarana
+            </h2>
+            <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-blue-600">
+                    <h3 class="text-xl font-bold mb-2 text-blue-800">Fasilitas Fisik & Petugas</h3>
+                    <p class="text-sm text-gray-600">Menyediakan ruang khusus layanan, meja layanan, dan petugas informasi yang siap membantu.</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-green-600">
+                    <h3 class="text-xl font-bold mb-2 text-green-800">Formulir & Jadwal</h3>
+                    <p class="text-sm text-gray-600">Menyediakan formulir permohonan/keberatan dan jadwal layanan yang jelas.</p>
+                </div>
+                <div class="p-4 bg-gray-100 rounded-lg shadow-sm border-l-4 border-orange-600">
+                    <h3 class="text-xl font-bold mb-2 text-orange-800">Akses Online & Medsos</h3>
+                    <p class="text-sm text-gray-600">Menyediakan permohonan informasi/keberatan online dan menggunakan media sosial (Instagram, Facebook, Youtube) untuk penyampaian informasi.</p>
+                </div>
+            </div>
+            <p class="mt-4 font-semibold text-sm text-center">Bukti: <span class="text-blue-600">Fasilitas PPID.pdf, Daftar Link.docx, MEDIA PENYAMPAIAN INFORMASI.pdf</span></p>
+        </div>
+
+        <!-- Slide 10: Rekapitulasi & Laporan Tahunan (Menjawab SAQ No. 84-87) -->
+        <div id="slide-10" class="slide bg-blue-500 flex-col items-center justify-center p-8 text-white">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8 text-center">
+                Rekapitulasi dan Laporan Tahunan
+            </h2>
+            <div class="flex w-full max-w-6xl space-x-8">
+                <div class="w-1/2 p-6 bg-white rounded-lg shadow-md text-center">
+                    <h3 class="text-2xl font-bold mb-4 text-orange-500">Rekapitulasi Permohonan 2024</h3>
+                    <img src="https://placehold.co/600x400/FF7F00/ffffff?text=REKAPITULASI+PERMOHONAN" alt="Rekapitulasi Permohonan" class="w-full mt-4 rounded-lg">
+                </div>
+                <div class="w-1/2 p-6 bg-white rounded-lg shadow-md text-center">
+                    <h3 class="text-2xl font-bold mb-4 text-green-600">Laporan Tahunan PPID</h3>
+                    <p class="text-gray-700">Laporan tahunan PPID 2024 telah disusun dan diserahkan ke Komisi Informasi Provinsi Sumatera Utara.</p>
+                    <img src="https://placehold.co/600x400/388E3C/ffffff?text=FOTO+PENYERAHAN+LAPORAN" alt="Foto Penyerahan Laporan" class="w-full mt-4 rounded-lg">
+                </div>
+            </div>
+            <p class="mt-8 text-white text-center">Bukti: <span class="text-white underline">Laporan Permohonan Informasi dan Penolakan 2024.pdf, Penyerahan Laporan PPID 2024 ke KIP.jpeg-c14e813b-03db-42c7-bb3c-f8104c3f901e</span></p>
+        </div>
+
+        <!-- Slide 11: Penutup & Kesimpulan -->
+        <div id="slide-11" class="slide bg-gradient-to-br from-orange-500 to-red-800 flex-col items-center justify-center p-8 text-white text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-wide">
+                Keterbukaan Informasi adalah Kunci
+            </h2>
+            <p class="text-xl md:text-2xl italic mb-8">
+                Untuk mewujudkan Sensus Ekonomi 2026 yang Sukses, Akuntabel, dan Dipercaya oleh Seluruh Masyarakat.
+            </p>
+            <div class="flex items-center justify-center space-x-6">
+                <img src="https://placehold.co/120x120/ffffff/0A3D62?text=Logo+BPS" alt="Logo BPS" class="h-20 md:h-24">
+                <img src="https://placehold.co/120x120/ffffff/000000?text=Logo+SE2026" alt="Logo Sensus Ekonomi 2026" class="h-20 md:h-24">
+            </div>
+            <div class="mt-8 text-lg md:text-xl">
+                <p class="font-bold">Terima kasih atas perhatiannya.</p>
+                <p>BPS Provinsi Sumatera Utara</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="absolute bottom-4 right-4 flex space-x-2 z-20">
+        <button id="prevBtn" class="button-nav">Sebelumnya</button>
+        <button id="nextBtn" class="button-nav">Selanjutnya</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const progressBar = document.getElementById('progressBar');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            updateProgressBar();
+            updateButtons();
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            progressBar.style.width = `${progress}%`;
+        }
+
+        function updateButtons() {
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            prevBtn.style.opacity = currentSlide === 0 ? '0.5' : '1';
+            nextBtn.style.opacity = currentSlide === slides.length - 1 ? '0.5' : '1';
+        }
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            } else if (e.key === 'ArrowLeft') {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            }
+        });
+        
+        showSlide(currentSlide);
+        updateButtons();
+    </script>
+</body>
+</html>
